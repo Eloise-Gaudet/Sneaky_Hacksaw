@@ -20,3 +20,6 @@ medsam_glucest/local_ids.json
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# de-identified data for notebooks/MedSAM_combined.ipynb (tracked; the raw data stays in data/, never committed)
+!data_shared/**

@@ -12,6 +12,7 @@ FSL FIRST (subcortical) and the JHU white-matter atlas warped to each brain.
 | | |
 |---|---|
 | `notebooks/01_MedSAM_full_demo.ipynb` | **Full MedSAM demo following the paper** (Ma *et al.* 2024), on public data: the 4 steps of the model (Fig. 2b), pre-processing, EDA of the 10 modalities, MedSAM vs SAM on all 10 (Fig. 1), liver cancer CT / brain cancer MRI / breast cancer US / polyp (Fig. 3), fetal head US, lungs X-ray, dermoscopy, pathology nuclei (Fig. 4), box robustness, box vs point, 3D tumor with sparse markers (Fig. 5b), vessel limitation. Set `N_IMAGES` / `N_SMALL` at the top for a quick or full run |
+| `notebooks/MedSAM_combined.ipynb` | **One notebook, four parts, runs from a fresh clone**: part 1 is the full paper demo above; part 2 a tumour on post-Gd T1 (2D, 3D propagation, MedSAM vs SAM); part 3 the same tumour on CEST (S0, APT); part 4 the Subject46 MS lesion on GluCEST (MedSAM GUI masks vs SAM vs manual, GluCEST in lesion vs NAWM) |
 | `notebooks/01b_MedSAM_brain_MRI_demo.ipynb` | MedSAM on a public brain MRI (ICBM152 T1/T2/PD + Harvard-Oxford): EDA, MedSAM vs SAM, box shifts, 3D; where we found the `wanglab` weight problem |
 | `notebooks/02_MedSAM_GluCEST_MS_lesion.ipynb` | **MS lesion UAD**: MedSAM fine-tuned on synthetic lesions in healthy GluCEST, tested on the Subject46 MS lesion (results of `run.py`) |
 | `notebooks/03_cohort_evaluation_GluCEST.ipynb` | 17-participant evaluation, box robustness, single-click 3D, GluCEST corpus-callosum application |
@@ -32,6 +33,24 @@ FSL FIRST (subcortical) and the JHU white-matter atlas warped to each brain.
 Public datasets go in `data/paper_examples/` (not in git); the notebook downloads what is missing. The authors' 10-modality
 demo set (`test_demo/`) comes from the MedSAM Google Drive folder:
 `gdown --folder https://drive.google.com/drive/folders/1ETWmi4AiniJeWOt6HAsYgTjYv_fkgzoN -O third_party/MedSAM/work_dir/MedSAM`
+
+## Data for MedSAM_combined.ipynb
+
+Clone, install (see Setup), open `notebooks/MedSAM_combined.ipynb`, Run All. Everything it needs is in git or downloads itself:
+
+| Part | Data | Where |
+|---|---|---|
+| 1 | public datasets (liver CT, LGG FLAIR, BUSI, Kvasir, HC18, Montgomery CXR, ISIC, MoNuSeg, DRIVE), ~2.4 GB | downloaded on first run into `data/paper_examples/` (gitignored) |
+| 1 | the MedSAM authors' 10-modality demo set | `data_shared/test_demo/` (in git) |
+| 2-3 | brain tumour: post-Gd T1, CEST arrays, manual segmentations | `data_shared/tumor/` (in git, de-identified) |
+| 4 | Subject 46 MS lesion: GluCEST arrays, T1 on the GluCEST grid, manual lesion, MedSAM GUI masks | `data_shared/ms_sub46/` (in git, de-identified) |
+| 4 | original SAM ViT-B checkpoint (375 MB) | downloaded on first run into `data/models/` (gitignored) |
+
+**De-identification.** The patient data in `data_shared/` holds only the image arrays, masks and geometry the notebook
+reads: no DICOM or `.mat` headers (names, IDs, dates, institution), the tumour T1 is cut to a 4 cm slab around the
+tumour with the eyes and nose blanked, and the GluCEST images are masked to the brain. The raw data stays on the lab
+drive; never commit it (`data/` is gitignored). `notebooks/source/` has the two notebooks parts 2-4 came from; they
+read the raw data, so they are for reference only.
 
 ## Setup
 
